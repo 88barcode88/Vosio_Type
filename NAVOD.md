@@ -1,4 +1,6 @@
-# Local Sonix - návod k použití a nastavení
+# Vosio Type - návod k použití a nastavení
+
+Aplikace se dřív jmenovala Local Sonix. Verze 0.3.6 ještě používá starý název v souborech i v okně aplikace.
 
 [Zpět ke stažení](README.md#čeština) | [English guide](GUIDE.md)
 
@@ -39,7 +41,7 @@ Subject: Enable EU data residency for my account
 
 Hello Soniox support,
 I would like to enable EU data residency for my account: [account email].
-I use Local Sonix for real-time speech transcription and need audio and
+I use Vosio Type for real-time speech transcription and need audio and
 transcripts to be processed and stored in the EU.
 Please enable access to EU projects and let me know when I can create
 an EU project and its API key.
@@ -48,7 +50,7 @@ Thank you.
 
 2. Počkej na potvrzení aktivace od podpory.
 3. V Soniox Console vytvoř **nový projekt s regionem EU** a vytvoř jeho API klíč.
-4. Ulož tento klíč v Local Sonix a nastav **Soniox region → EU**. Původní klíč z jiného regionu nepoužívej.
+4. Ulož tento klíč ve Vosio Type a nastav **Soniox region → EU**. Původní klíč z jiného regionu nepoužívej.
 5. Ověř krátkým přepisem, že kombinace klíče a regionu funguje. Region projektu ověř v konzoli; samotný úspěšný přepis není důkazem EU nastavení.
 
 Standardní globální Soniox endpoint zpracovává data v **USA**. EU projekt používá EU endpointy, které aplikace vybere nastavením regionu. Soniox uvádí, že audio a přepisy z regionálního projektu zůstávají v daném regionu; údaje účtu, statistiky používání a fakturace mohou být zpracovány mimo něj. [Oficiální pravidla a postup Soniox data residency](https://soniox.com/docs/data-residency).
@@ -60,7 +62,7 @@ Standardní globální Soniox endpoint zpracovává data v **USA**. EU projekt p
 1. Přihlas se do [OpenAI Platform – API keys](https://platform.openai.com/api-keys).
 2. Vyber svůj projekt a vytvoř nový tajný API klíč. Zkopíruj ho při vytvoření a ulož bezpečně.
 3. V nastavení účtu zkontroluj účtování, dostupný kredit a limity API.
-4. V Local Sonix vlož klíč do **OpenAI API klíč** a klikni na **Uložit OpenAI klíč**.
+4. Ve Vosio Type vlož klíč do **OpenAI API klíč** a klikni na **Uložit OpenAI klíč**.
 5. Pro AI úpravu zvol poskytovatele **OpenAI**, dostupný model a režim **AI přepis**.
 
 [Oficiální úvod k OpenAI API](https://developers.openai.com/api/docs/quickstart).
@@ -70,7 +72,7 @@ Standardní globální Soniox endpoint zpracovává data v **USA**. EU projekt p
 1. Přihlas se do [Mistral Studio](https://console.mistral.ai).
 2. Otevři **API Keys → Create new key**, pojmenuj klíč a nastav jeho platnost.
 3. Vytvořený klíč hned zkopíruj; celý se po zavření dialogu znovu nezobrazí. Zkontroluj tarif a limity účtu.
-4. V Local Sonix vlož klíč do **Mistral API klíč** a klikni na **Uložit Mistral klíč**.
+4. Ve Vosio Type vlož klíč do **Mistral API klíč** a klikni na **Uložit Mistral klíč**.
 5. Pro AI úpravu zvol poskytovatele **Mistral**, dostupný model a režim **AI přepis**.
 
 [Oficiální návod Mistral](https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key).
@@ -128,7 +130,7 @@ Volba **Vypnout Whisper po nečinnosti** určuje, jak dlouho model zůstane v pa
 - **EU klíč nefunguje:** ověř potvrzenou aktivaci od podpory a klíč z EU projektu. Pokud požaduješ EU, nepřepínej kvůli chybě na globální region.
 - **AI úprava nefunguje:** zkontroluj klíč právě vybraného poskytovatele, dostupnost modelu a limity jeho API. Soniox klíč nenahrazuje OpenAI/Mistral klíč.
 - **Zkratka nereaguje:** nastav jinou kombinaci, kterou nepoužívá systém nebo jiná aplikace.
-- **Mac nevkládá text:** povol Local Sonix v systémovém nastavení **Soukromí a zabezpečení → Zpřístupnění**. Pro nahrávání zkontroluj také **Mikrofon**. Text můžeš vložit ručně ze schránky.
+- **Mac nevkládá text:** povol Vosio Type (ve verzi 0.3.6 ještě Local Sonix) v systémovém nastavení **Soukromí a zabezpečení → Zpřístupnění**. Pro nahrávání zkontroluj také **Mikrofon**. Text můžeš vložit ručně ze schránky.
 - **Whisper není připraven:** na Windows zkontroluj stažení runtime i vybraného modelu; první načtení většího modelu může trvat déle. Podrobnosti jsou v diagnostice v Nastavení.
 
 ## Bezpečnost a soukromí

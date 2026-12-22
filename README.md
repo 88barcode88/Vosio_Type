@@ -1,4 +1,4 @@
-# Local Sonix - download
+# Vosio Type - download
 
 [Čeština](#čeština) | [English](#english)
 
@@ -6,7 +6,9 @@
 
 ## Čeština
 
-Local Sonix je lokální desktopová aplikace pro diktování a realtime přepis řeči. Běží u tebe v počítači, používá tvoje vlastní API klíče a textovou historii ukládá lokálně s možností ukládání vypnout.
+Vosio Type je lokální desktopová aplikace pro diktování a realtime přepis řeči. Běží u tebe v počítači, používá tvoje vlastní API klíče a textovou historii ukládá lokálně s možností ukládání vypnout.
+
+Aplikace se dřív jmenovala Local Sonix. Verze 0.3.6 ještě používá starý název v souborech i v okně aplikace.
 
 ## Stáhnout aplikaci
 
@@ -41,7 +43,9 @@ Je to **unsigned beta**. Pokud macOS po prvním spuštění aplikaci zablokuje, 
 
 ## English
 
-Local Sonix is a local desktop app for dictation and real-time speech transcription. It runs on your computer, uses your own API keys, and saves text history locally with an option to disable saving.
+Vosio Type is a local desktop app for dictation and real-time speech transcription. It runs on your computer, uses your own API keys, and saves text history locally with an option to disable saving.
+
+The app used to be called Local Sonix. Version 0.3.6 still uses the old name in its files and app window.
 
 ## Download The App
 

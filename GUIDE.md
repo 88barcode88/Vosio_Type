@@ -1,4 +1,6 @@
-# Local Sonix - user guide and settings
+# Vosio Type - user guide and settings
+
+The app used to be called Local Sonix. Version 0.3.6 still uses the old name in its files and app window.
 
 [Back to downloads](README.md#english) | [Český návod](NAVOD.md)
 
@@ -24,7 +26,7 @@ Create keys in your own provider accounts. Available credit, plans and API limit
 1. Sign up or sign in at [Soniox Console](https://console.soniox.com).
 2. If you need EU processing, complete the next section first.
 3. Create a project and its API key. Check available credit and billing in your account.
-4. Paste the key into **Soniox API key** in Local Sonix and click **Save Soniox key**.
+4. Paste the key into **Soniox API key** in Vosio Type and click **Save Soniox key**.
 5. Set **Soniox region** to match the project that owns the key. Select **EU** for an EU project.
 6. Try a short realtime transcription.
 
@@ -39,7 +41,7 @@ Subject: Enable EU data residency for my account
 
 Hello Soniox support,
 I would like to enable EU data residency for my account: [account email].
-I use Local Sonix for real-time speech transcription and need audio and
+I use Vosio Type for real-time speech transcription and need audio and
 transcripts to be processed and stored in the EU.
 Please enable access to EU projects and let me know when I can create
 an EU project and its API key.
@@ -48,7 +50,7 @@ Thank you.
 
 2. Wait for support to confirm activation.
 3. Create a **new project in the EU region** in Soniox Console, then create its API key.
-4. Save that key in Local Sonix and select **Soniox region → EU**. Do not reuse a key from another region.
+4. Save that key in Vosio Type and select **Soniox region → EU**. Do not reuse a key from another region.
 5. Test a short transcription to check the key/region combination. Verify the project region in the console; successful transcription alone does not prove EU configuration.
 
 The standard global Soniox endpoint processes data in the **United States**. The app selects EU endpoints when you choose EU. Soniox states that a regional project's audio and transcripts remain in that region; account information, usage statistics and billing data may be processed elsewhere. See [Soniox data residency](https://soniox.com/docs/data-residency).
@@ -60,7 +62,7 @@ The standard global Soniox endpoint processes data in the **United States**. The
 1. Sign in at [OpenAI Platform – API keys](https://platform.openai.com/api-keys).
 2. Select your project and create a new secret API key. Copy it when created and store it securely.
 3. Check API billing, available credit and account limits.
-4. Paste it into **OpenAI API key** in Local Sonix and click **Save OpenAI key**.
+4. Paste it into **OpenAI API key** in Vosio Type and click **Save OpenAI key**.
 5. Choose **OpenAI**, an available model and **AI transcription** mode for AI cleanup.
 
 See the [official OpenAI API quickstart](https://developers.openai.com/api/docs/quickstart).
@@ -70,7 +72,7 @@ See the [official OpenAI API quickstart](https://developers.openai.com/api/docs/
 1. Sign in at [Mistral Studio](https://console.mistral.ai).
 2. Open **API Keys → Create new key**, name the key and set its expiration.
 3. Copy it immediately; the full key is only shown once. Check your account plan and limits.
-4. Paste it into **Mistral API key** in Local Sonix and click **Save Mistral key**.
+4. Paste it into **Mistral API key** in Vosio Type and click **Save Mistral key**.
 5. Choose **Mistral**, an available model and **AI transcription** mode for AI cleanup.
 
 See the [official Mistral guide](https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key).
@@ -128,7 +130,7 @@ The idle shutdown setting controls how long Whisper stays in memory between reco
 - **EU key fails:** confirm support enabled regional access and that the key belongs to an EU project. If EU processing is required, do not switch to the global region as a workaround.
 - **AI cleanup fails:** check the selected provider's key, model availability and API limits. A Soniox key does not replace an OpenAI/Mistral key.
 - **Hotkey does nothing:** choose another combination not reserved by the system or another app.
-- **Mac cannot paste:** allow Local Sonix in system **Privacy & Security → Accessibility**. Also check **Microphone** permission for recording. Manual clipboard paste remains available.
+- **Mac cannot paste:** allow Vosio Type (still Local Sonix in version 0.3.6) in system **Privacy & Security → Accessibility**. Also check **Microphone** permission for recording. Manual clipboard paste remains available.
 - **Whisper is not ready:** on Windows, check both runtime and selected-model downloads. Loading a large model for the first time can take longer; see diagnostics in Settings.
 
 ## Security And Privacy
