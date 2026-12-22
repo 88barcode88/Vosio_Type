@@ -1,7 +1,5 @@
 # Vosio Type - návod k použití a nastavení
 
-Aplikace se dřív jmenovala Local Sonix. Verze 0.3.6 ještě používá starý název v souborech i v okně aplikace.
-
 [Zpět ke stažení](README.md#čeština) | [English guide](GUIDE.md)
 
 ## První spuštění
@@ -124,13 +122,21 @@ Volba **Vypnout Whisper po nečinnosti** určuje, jak dlouho model zůstane v pa
 
 **Současná Mac beta nemá připravený lokální Whisper runtime.** Na Macu používej Soniox. Lokální Whisper s následnou AI úpravou přes uložený OpenAI/Mistral klíč není plně offline: hotový text se odesílá tomuto poskytovateli.
 
+## Přechod z Local Sonix
+
+Vosio Type je nové jméno aplikace Local Sonix. Nastavení, API klíče, historie i stažené modely zůstanou, protože aplikace dál používá stejnou složku `local-sonix` v profilu uživatele.
+
+- **Windows, instalátor:** ukonči Local Sonix přes ikonu v oznamovací oblasti a spusť nový instalátor. Starou verzi nahradí. Pokud máš aplikaci připnutou na hlavním panelu, připni ji znovu.
+- **Windows, Portable nebo ZIP:** ukonči starou verzi, spusť novou a starý soubor smaž.
+- **Mac:** ukonči Local Sonix, přetáhni Vosio Type do Aplikací a starou aplikaci Local Sonix smaž. Pokud se macOS zeptá na přístup k položce `local-sonix Safe Storage` v klíčence, povol ho. Aplikace tak přečte dříve uložené API klíče. Pokud přestane fungovat vkládání textu, povol Vosio Type znovu ve **Zpřístupnění**.
+
 ## Když něco nefunguje
 
 - **Přepis se nespustí:** zkontroluj mikrofon, internet při cloudovém přepisu, uložení klíče, jeho platnost a kredit. U Sonioxu musí souhlasit region projektu, klíče i aplikace.
 - **EU klíč nefunguje:** ověř potvrzenou aktivaci od podpory a klíč z EU projektu. Pokud požaduješ EU, nepřepínej kvůli chybě na globální region.
 - **AI úprava nefunguje:** zkontroluj klíč právě vybraného poskytovatele, dostupnost modelu a limity jeho API. Soniox klíč nenahrazuje OpenAI/Mistral klíč.
 - **Zkratka nereaguje:** nastav jinou kombinaci, kterou nepoužívá systém nebo jiná aplikace.
-- **Mac nevkládá text:** povol Vosio Type (ve verzi 0.3.6 ještě Local Sonix) v systémovém nastavení **Soukromí a zabezpečení → Zpřístupnění**. Pro nahrávání zkontroluj také **Mikrofon**. Text můžeš vložit ručně ze schránky.
+- **Mac nevkládá text:** povol Vosio Type v systémovém nastavení **Soukromí a zabezpečení → Zpřístupnění**. Pro nahrávání zkontroluj také **Mikrofon**. Text můžeš vložit ručně ze schránky.
 - **Whisper není připraven:** na Windows zkontroluj stažení runtime i vybraného modelu; první načtení většího modelu může trvat déle. Podrobnosti jsou v diagnostice v Nastavení.
 
 ## Bezpečnost a soukromí
@@ -145,12 +151,12 @@ Ke každému vydání je v Releases přiložený `SHA256SUMS-win.txt` (Windows) 
 
 ```powershell
 # Windows (PowerShell)
-Get-FileHash ".\Local_Sonix-Portable-0.3.6-x64.exe" -Algorithm SHA256
+Get-FileHash ".\Vosio_Type-Portable-0.4.0-x64.exe" -Algorithm SHA256
 ```
 
 ```bash
 # macOS / Linux
-shasum -a 256 "Local_Sonix-0.3.6-arm64.dmg"
+shasum -a 256 "Vosio_Type-0.4.0-arm64.dmg"
 ```
 
 Hodnota musí sedět s příslušným řádkem v `SHA256SUMS-win.txt` (Windows) / `SHA256SUMS-mac.txt` (macOS).

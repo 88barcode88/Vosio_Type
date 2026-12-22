@@ -1,7 +1,5 @@
 # Vosio Type - user guide and settings
 
-The app used to be called Local Sonix. Version 0.3.6 still uses the old name in its files and app window.
-
 [Back to downloads](README.md#english) | [Český návod](NAVOD.md)
 
 ## First Launch
@@ -124,13 +122,21 @@ The idle shutdown setting controls how long Whisper stays in memory between reco
 
 **The current Mac beta has no configured local Whisper runtime.** Use Soniox on Mac. Local Whisper followed by AI cleanup with a saved OpenAI/Mistral key is not fully offline: the finished text is sent to that provider.
 
+## Moving From Local Sonix
+
+Vosio Type is the new name of Local Sonix. Your settings, API keys, history and downloaded models stay in place because the app still uses the same `local-sonix` folder in your user profile.
+
+- **Windows installer:** quit Local Sonix from the notification area and run the new installer. It replaces the old version. If you pinned the app to the taskbar, pin it again.
+- **Windows Portable or ZIP:** quit the old version, start the new one and delete the old file.
+- **Mac:** quit Local Sonix, drag Vosio Type to Applications and delete the old Local Sonix app. If macOS asks for access to `local-sonix Safe Storage` in the keychain, allow it so the app can read your saved API keys. If pasting stops working, allow Vosio Type in **Accessibility** again.
+
 ## Troubleshooting
 
 - **Transcription will not start:** check microphone access, internet for cloud processing, the saved key, its validity and credit. Soniox project, key and app region must match.
 - **EU key fails:** confirm support enabled regional access and that the key belongs to an EU project. If EU processing is required, do not switch to the global region as a workaround.
 - **AI cleanup fails:** check the selected provider's key, model availability and API limits. A Soniox key does not replace an OpenAI/Mistral key.
 - **Hotkey does nothing:** choose another combination not reserved by the system or another app.
-- **Mac cannot paste:** allow Vosio Type (still Local Sonix in version 0.3.6) in system **Privacy & Security → Accessibility**. Also check **Microphone** permission for recording. Manual clipboard paste remains available.
+- **Mac cannot paste:** allow Vosio Type in system **Privacy & Security → Accessibility**. Also check **Microphone** permission for recording. Manual clipboard paste remains available.
 - **Whisper is not ready:** on Windows, check both runtime and selected-model downloads. Loading a large model for the first time can take longer; see diagnostics in Settings.
 
 ## Security And Privacy
@@ -145,12 +151,12 @@ Each release includes a `SHA256SUMS-win.txt` (Windows) / `SHA256SUMS-mac.txt` (m
 
 ```powershell
 # Windows (PowerShell)
-Get-FileHash ".\Local_Sonix-Portable-0.3.6-x64.exe" -Algorithm SHA256
+Get-FileHash ".\Vosio_Type-Portable-0.4.0-x64.exe" -Algorithm SHA256
 ```
 
 ```bash
 # macOS / Linux
-shasum -a 256 "Local_Sonix-0.3.6-arm64.dmg"
+shasum -a 256 "Vosio_Type-0.4.0-arm64.dmg"
 ```
 
 The result must match the corresponding line in `SHA256SUMS-win.txt` (Windows) / `SHA256SUMS-mac.txt` (macOS).
