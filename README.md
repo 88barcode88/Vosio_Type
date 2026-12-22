@@ -10,7 +10,7 @@ Local Sonix je lokální desktopová aplikace pro diktování a realtime přepis
 
 ## Stáhnout aplikaci
 
-Aktuální verze **[0.3.6](https://github.com/88barcode88/Sonix_local/releases/tag/v0.3.6)**: [Windows instalátor](https://github.com/88barcode88/Sonix_local/releases/download/v0.3.6/Local_Sonix-Setup-0.3.6-x64.exe) · [Windows Portable](https://github.com/88barcode88/Sonix_local/releases/download/v0.3.6/Local_Sonix-Portable-0.3.6-x64.exe) · [Mac DMG](https://github.com/88barcode88/Sonix_local/releases/download/v0.3.6/Local_Sonix-0.3.6-arm64.dmg). Všechny soubory najdeš v **[Releases](../../releases)**. **Nestahuj** zelené tlačítko `Code -> Download ZIP` - to je jen pro vývojáře.
+Aktuální verze **[0.3.6](https://github.com/88barcode88/Vosio_Type/releases/tag/v0.3.6)**: [Windows instalátor](https://github.com/88barcode88/Vosio_Type/releases/download/v0.3.6/Local_Sonix-Setup-0.3.6-x64.exe) · [Windows Portable](https://github.com/88barcode88/Vosio_Type/releases/download/v0.3.6/Local_Sonix-Portable-0.3.6-x64.exe) · [Mac DMG](https://github.com/88barcode88/Vosio_Type/releases/download/v0.3.6/Local_Sonix-0.3.6-arm64.dmg). Všechny soubory najdeš v **[Releases](../../releases)**. **Nestahuj** zelené tlačítko `Code -> Download ZIP` - to je jen pro vývojáře.
 
 ### Windows
 
@@ -45,7 +45,7 @@ Local Sonix is a local desktop app for dictation and real-time speech transcript
 
 ## Download The App
 
-Current version **[0.3.6](https://github.com/88barcode88/Sonix_local/releases/tag/v0.3.6)**: [Windows installer](https://github.com/88barcode88/Sonix_local/releases/download/v0.3.6/Local_Sonix-Setup-0.3.6-x64.exe) · [Windows Portable](https://github.com/88barcode88/Sonix_local/releases/download/v0.3.6/Local_Sonix-Portable-0.3.6-x64.exe) · [Mac DMG](https://github.com/88barcode88/Sonix_local/releases/download/v0.3.6/Local_Sonix-0.3.6-arm64.dmg). All files are available in **[Releases](../../releases)**. Do **not** use the green `Code -> Download ZIP` button - that is only for developers.
+Current version **[0.3.6](https://github.com/88barcode88/Vosio_Type/releases/tag/v0.3.6)**: [Windows installer](https://github.com/88barcode88/Vosio_Type/releases/download/v0.3.6/Local_Sonix-Setup-0.3.6-x64.exe) · [Windows Portable](https://github.com/88barcode88/Vosio_Type/releases/download/v0.3.6/Local_Sonix-Portable-0.3.6-x64.exe) · [Mac DMG](https://github.com/88barcode88/Vosio_Type/releases/download/v0.3.6/Local_Sonix-0.3.6-arm64.dmg). All files are available in **[Releases](../../releases)**. Do **not** use the green `Code -> Download ZIP` button - that is only for developers.
 
 ### Windows
 
