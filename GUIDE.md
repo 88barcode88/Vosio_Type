@@ -133,6 +133,7 @@ Vosio Type is the new name of Local Sonix. Your settings, API keys, history and 
 ## Troubleshooting
 
 - **Transcription will not start:** check microphone access, internet for cloud processing, the saved key, its validity and credit. Soniox project, key and app region must match.
+- **Soniox transcription stopped after January 15, 2027:** you have version 0.4.0 or older. Install the latest version from [Releases](https://github.com/88barcode88/Vosio_Type/releases/latest). You do not need to change your key or settings.
 - **EU key fails:** confirm support enabled regional access and that the key belongs to an EU project. If EU processing is required, do not switch to the global region as a workaround.
 - **AI cleanup fails:** check the selected provider's key, model availability and API limits. A Soniox key does not replace an OpenAI/Mistral key.
 - **Hotkey does nothing:** choose another combination not reserved by the system or another app.
@@ -151,12 +152,12 @@ Each release includes a `SHA256SUMS-win.txt` (Windows) / `SHA256SUMS-mac.txt` (m
 
 ```powershell
 # Windows (PowerShell)
-Get-FileHash ".\Vosio_Type-Portable-0.4.0-x64.exe" -Algorithm SHA256
+Get-FileHash ".\Vosio_Type-Portable-0.4.1-x64.exe" -Algorithm SHA256
 ```
 
 ```bash
 # macOS / Linux
-shasum -a 256 "Vosio_Type-0.4.0-arm64.dmg"
+shasum -a 256 "Vosio_Type-0.4.1-arm64.dmg"
 ```
 
 The result must match the corresponding line in `SHA256SUMS-win.txt` (Windows) / `SHA256SUMS-mac.txt` (macOS).

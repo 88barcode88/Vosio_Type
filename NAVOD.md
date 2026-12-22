@@ -133,6 +133,7 @@ Vosio Type je nové jméno aplikace Local Sonix. Nastavení, API klíče, histor
 ## Když něco nefunguje
 
 - **Přepis se nespustí:** zkontroluj mikrofon, internet při cloudovém přepisu, uložení klíče, jeho platnost a kredit. U Sonioxu musí souhlasit region projektu, klíče i aplikace.
+- **Přepis přes Soniox přestal fungovat po 15. lednu 2027:** máš verzi 0.4.0 nebo starší. Nainstaluj nejnovější verzi z [Releases](https://github.com/88barcode88/Vosio_Type/releases/latest). Klíč ani nastavení měnit nemusíš.
 - **EU klíč nefunguje:** ověř potvrzenou aktivaci od podpory a klíč z EU projektu. Pokud požaduješ EU, nepřepínej kvůli chybě na globální region.
 - **AI úprava nefunguje:** zkontroluj klíč právě vybraného poskytovatele, dostupnost modelu a limity jeho API. Soniox klíč nenahrazuje OpenAI/Mistral klíč.
 - **Zkratka nereaguje:** nastav jinou kombinaci, kterou nepoužívá systém nebo jiná aplikace.
@@ -151,12 +152,12 @@ Ke každému vydání je v Releases přiložený `SHA256SUMS-win.txt` (Windows) 
 
 ```powershell
 # Windows (PowerShell)
-Get-FileHash ".\Vosio_Type-Portable-0.4.0-x64.exe" -Algorithm SHA256
+Get-FileHash ".\Vosio_Type-Portable-0.4.1-x64.exe" -Algorithm SHA256
 ```
 
 ```bash
 # macOS / Linux
-shasum -a 256 "Vosio_Type-0.4.0-arm64.dmg"
+shasum -a 256 "Vosio_Type-0.4.1-arm64.dmg"
 ```
 
 Hodnota musí sedět s příslušným řádkem v `SHA256SUMS-win.txt` (Windows) / `SHA256SUMS-mac.txt` (macOS).
