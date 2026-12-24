@@ -1,4 +1,4 @@
-# Vosio Type - návod k použití a nastavení
+# Airsay - návod k použití a nastavení
 
 [Zpět ke stažení](README.md#čeština) | [English guide](GUIDE.md)
 
@@ -15,7 +15,7 @@
 |--------|---------------|
 | Průběžný cloudový přepis řeči | Soniox |
 | AI úprava hotového textu | OpenAI **nebo** Mistral podle zvoleného poskytovatele |
-| Lokální přepis přes Whisper na Windows | Žádný; nejprve stáhni runtime a model v aplikaci |
+| Lokální přepis přes Whisper na Windows a Linuxu | Žádný; nejprve stáhni runtime a model v aplikaci |
 
 Klíče vytváříš ve vlastních účtech poskytovatelů. Jejich dostupný kredit, tarif a limity určují, kolik můžeš používat API. Případné poplatky za API platíš přímo poskytovateli. Klíče vkládej do **Nastavení → API klíče** a každý potvrď jeho tlačítkem **Uložit**. Nesdílej je v e-mailech ani screenshotech. Pro běžné používání není potřeba upravovat soubory ani proměnné prostředí.
 
@@ -39,7 +39,7 @@ Subject: Enable EU data residency for my account
 
 Hello Soniox support,
 I would like to enable EU data residency for my account: [account email].
-I use Vosio Type for real-time speech transcription and need audio and
+I use Airsay for real-time speech transcription and need audio and
 transcripts to be processed and stored in the EU.
 Please enable access to EU projects and let me know when I can create
 an EU project and its API key.
@@ -48,7 +48,7 @@ Thank you.
 
 2. Počkej na potvrzení aktivace od podpory.
 3. V Soniox Console vytvoř **nový projekt s regionem EU** a vytvoř jeho API klíč.
-4. Ulož tento klíč ve Vosio Type a nastav **Soniox region → EU**. Původní klíč z jiného regionu nepoužívej.
+4. Ulož tento klíč ve Airsay a nastav **Soniox region → EU**. Původní klíč z jiného regionu nepoužívej.
 5. Ověř krátkým přepisem, že kombinace klíče a regionu funguje. Region projektu ověř v konzoli; samotný úspěšný přepis není důkazem EU nastavení.
 
 Standardní globální Soniox endpoint zpracovává data v **USA**. EU projekt používá EU endpointy, které aplikace vybere nastavením regionu. Soniox uvádí, že audio a přepisy z regionálního projektu zůstávají v daném regionu; údaje účtu, statistiky používání a fakturace mohou být zpracovány mimo něj. [Oficiální pravidla a postup Soniox data residency](https://soniox.com/docs/data-residency).
@@ -60,7 +60,7 @@ Standardní globální Soniox endpoint zpracovává data v **USA**. EU projekt p
 1. Přihlas se do [OpenAI Platform – API keys](https://platform.openai.com/api-keys).
 2. Vyber svůj projekt a vytvoř nový tajný API klíč. Zkopíruj ho při vytvoření a ulož bezpečně.
 3. V nastavení účtu zkontroluj účtování, dostupný kredit a limity API.
-4. Ve Vosio Type vlož klíč do **OpenAI API klíč** a klikni na **Uložit OpenAI klíč**.
+4. Ve Airsay vlož klíč do **OpenAI API klíč** a klikni na **Uložit OpenAI klíč**.
 5. Pro AI úpravu zvol poskytovatele **OpenAI**, dostupný model a režim **AI přepis**.
 
 [Oficiální úvod k OpenAI API](https://developers.openai.com/api/docs/quickstart).
@@ -70,7 +70,7 @@ Standardní globální Soniox endpoint zpracovává data v **USA**. EU projekt p
 1. Přihlas se do [Mistral Studio](https://console.mistral.ai).
 2. Otevři **API Keys → Create new key**, pojmenuj klíč a nastav jeho platnost.
 3. Vytvořený klíč hned zkopíruj; celý se po zavření dialogu znovu nezobrazí. Zkontroluj tarif a limity účtu.
-4. Ve Vosio Type vlož klíč do **Mistral API klíč** a klikni na **Uložit Mistral klíč**.
+4. Ve Airsay vlož klíč do **Mistral API klíč** a klikni na **Uložit Mistral klíč**.
 5. Pro AI úpravu zvol poskytovatele **Mistral**, dostupný model a režim **AI přepis**.
 
 [Oficiální návod Mistral](https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key).
@@ -80,9 +80,15 @@ Standardní globální Soniox endpoint zpracovává data v **USA**. EU projekt p
 1. Povol aplikaci přístup k mikrofonu a zvol režim: **realtime** ukazuje text průběžně; **AI přepis** upraví výsledek až po zastavení.
 2. Spusť nahrávání tlačítkem nebo nastavenou klávesovou zkratkou, nadiktuj krátký text a stejnou zkratkou nahrávání zastav.
 3. Počkej na dokončení zpracování. Pokud je zapnuté kopírování, výsledek bude ve schránce.
-4. Vlož text do cílové aplikace pomocí **Ctrl+V** na Windows nebo **Cmd+V** na Macu. Automatické vložení lze zapnout v Nastavení.
+4. Vlož text do cílové aplikace pomocí **Ctrl+V** na Windows a Linuxu nebo **Cmd+V** na Macu. Automatické vložení lze zapnout v Nastavení.
 
 Pro práci v jiném programu nejprve umísti kurzor do jeho textového pole a pak použij globální zkratku. Před odesláním nebo uložením text vždy zkontroluj, zejména jména, čísla a AI úpravy.
+
+## Linux
+
+- **Klíče:** aplikace je uloží jen tehdy, když běží GNOME Keyring nebo KWallet. Bez nich by klíče nebyly chráněné, proto je odmítne uložit.
+- **Zkratky na Waylandu:** GNOME a KDE se při nastavení zeptají na souhlas. Když zkratky aplikace nefungují, nastav v systému vlastní zkratku s příkazem `airsay --toggle-recording`.
+- **Vkládání textu:** na X11 funguje rovnou. Na Waylandu v KDE je potřeba balíček `wtype`, na GNOME `ydotool` 1.0 nebo novější se spuštěnou službou `ydotoold`. Průběžné psaní pod kurzor na GNOME s Waylandem nefunguje. Bez nich zůstane text ve schránce a vložíš ho ručně.
 
 ## Historie a tři zkratky (od verze 0.3.2)
 
@@ -114,7 +120,7 @@ Nastavení mají záložky **Základ**, **Přepis** a **Výstup**. U klíčů, z
 | Slovník | Přidej vlastní jména, názvy a odborné výrazy a ulož je. Soniox je dostane jako kontext pro další nahrávání. |
 | Statistiky | Ukazují souhrny používání a odhady úspory času a ceny. Skutečné vyúčtování kontroluj u poskytovatele. |
 
-### Lokální Whisper na Windows
+### Lokální Whisper na Windows a Linuxu
 
 V Nastavení vyber lokální Whisper, ručně stáhni **runtime** a **model** a počkej na stav připraveno. Stažení vyžaduje internet; samotný lokální přepis pak API klíč nepotřebuje. K dispozici jsou modely `medium-q5_0` (asi 539 MB), `large-v3-q5_0` (asi 1,08 GB) a `large-v3` (asi 3,1 GB). Větší modely potřebují více paměti a mohou být pomalejší.
 
@@ -122,13 +128,17 @@ Volba **Vypnout Whisper po nečinnosti** určuje, jak dlouho model zůstane v pa
 
 **Současná Mac beta nemá připravený lokální Whisper runtime.** Na Macu používej Soniox. Lokální Whisper s následnou AI úpravou přes uložený OpenAI/Mistral klíč není plně offline: hotový text se odesílá tomuto poskytovateli.
 
+## Přechod z Vosio Type
+
+Airsay je nové jméno aplikace Vosio Type. Nastavení, API klíče, historie i stažené modely zůstanou, protože aplikace dál používá stejnou složku `local-sonix` v profilu uživatele.
+
+- **Windows, instalátor:** ukonči starou aplikaci přes ikonu v oznamovací oblasti a spusť nový instalátor. Starou verzi nahradí. Pokud máš aplikaci připnutou na hlavním panelu, připni ji znovu.
+- **Windows, Portable nebo ZIP:** ukonči starou verzi, spusť novou a starý soubor smaž.
+- **Mac:** ukonči starou aplikaci, přetáhni Airsay do Aplikací a starou aplikaci smaž. Pokud se macOS zeptá na přístup k položce `local-sonix Safe Storage` v klíčence, povol ho. Aplikace tak přečte dříve uložené API klíče. Pokud přestane fungovat vkládání textu, povol Airsay znovu ve **Zpřístupnění**.
+
 ## Přechod z Local Sonix
 
-Vosio Type je nové jméno aplikace Local Sonix. Nastavení, API klíče, historie i stažené modely zůstanou, protože aplikace dál používá stejnou složku `local-sonix` v profilu uživatele.
-
-- **Windows, instalátor:** ukonči Local Sonix přes ikonu v oznamovací oblasti a spusť nový instalátor. Starou verzi nahradí. Pokud máš aplikaci připnutou na hlavním panelu, připni ji znovu.
-- **Windows, Portable nebo ZIP:** ukonči starou verzi, spusť novou a starý soubor smaž.
-- **Mac:** ukonči Local Sonix, přetáhni Vosio Type do Aplikací a starou aplikaci Local Sonix smaž. Pokud se macOS zeptá na přístup k položce `local-sonix Safe Storage` v klíčence, povol ho. Aplikace tak přečte dříve uložené API klíče. Pokud přestane fungovat vkládání textu, povol Vosio Type znovu ve **Zpřístupnění**.
+Tak se aplikace jmenovala do verze 0.3.6. Postup je stejný jako při [přechodu z Vosio Type](#přechod-z-vosio-type).
 
 ## Když něco nefunguje
 
@@ -137,27 +147,29 @@ Vosio Type je nové jméno aplikace Local Sonix. Nastavení, API klíče, histor
 - **EU klíč nefunguje:** ověř potvrzenou aktivaci od podpory a klíč z EU projektu. Pokud požaduješ EU, nepřepínej kvůli chybě na globální region.
 - **AI úprava nefunguje:** zkontroluj klíč právě vybraného poskytovatele, dostupnost modelu a limity jeho API. Soniox klíč nenahrazuje OpenAI/Mistral klíč.
 - **Zkratka nereaguje:** nastav jinou kombinaci, kterou nepoužívá systém nebo jiná aplikace.
-- **Mac nevkládá text:** povol Vosio Type v systémovém nastavení **Soukromí a zabezpečení → Zpřístupnění**. Pro nahrávání zkontroluj také **Mikrofon**. Text můžeš vložit ručně ze schránky.
-- **Whisper není připraven:** na Windows zkontroluj stažení runtime i vybraného modelu; první načtení většího modelu může trvat déle. Podrobnosti jsou v diagnostice v Nastavení.
+- **Mac nevkládá text:** povol Airsay v systémovém nastavení **Soukromí a zabezpečení → Zpřístupnění**. Pro nahrávání zkontroluj také **Mikrofon**. Text můžeš vložit ručně ze schránky.
+- **Whisper není připraven:** na Windows a Linuxu zkontroluj stažení runtime i vybraného modelu; první načtení většího modelu může trvat déle. Podrobnosti jsou v diagnostice v Nastavení.
 
 ## Bezpečnost a soukromí
 
-- API klíče se ukládají šifrovaně v profilu tvého uživatele (Windows DPAPI / macOS Keychain).
+- API klíče se ukládají šifrovaně v profilu tvého uživatele (Windows DPAPI / macOS Keychain / GNOME Keyring nebo KWallet na Linuxu).
 - Pro nahrávání aplikace potřebuje mikrofon; na Macu potřebuje pro automatické psaní a vkládání také oprávnění Zpřístupnění. Nepotřebuje kameru, polohu ani snímání obrazovky.
 - Textová historie se ve výchozím stavu ukládá pouze lokálně a není šifrovaná. Ukládání lze vypnout; jednotlivé záznamy i celou historii lze smazat. Audio se do historie neukládá.
 
 ## Ověření staženého souboru (SHA256)
 
-Ke každému vydání je v Releases přiložený `SHA256SUMS-win.txt` (Windows) / `SHA256SUMS-mac.txt` (macOS).
+Ke každému vydání je v Releases přiložený `SHA256SUMS-win.txt` (Windows) / `SHA256SUMS-mac.txt` (macOS) / `SHA256SUMS-linux.txt` (Linux).
 
 ```powershell
 # Windows (PowerShell)
-Get-FileHash ".\Vosio_Type-Portable-0.4.1-x64.exe" -Algorithm SHA256
+Get-FileHash ".\Airsay-Portable-0.5.0-x64.exe" -Algorithm SHA256
 ```
 
 ```bash
-# macOS / Linux
-shasum -a 256 "Vosio_Type-0.4.1-arm64.dmg"
+# macOS
+shasum -a 256 "Airsay-0.5.0-arm64.dmg"
+# Linux
+sha256sum "Airsay-0.5.0-linux-amd64.deb"
 ```
 
-Hodnota musí sedět s příslušným řádkem v `SHA256SUMS-win.txt` (Windows) / `SHA256SUMS-mac.txt` (macOS).
+Hodnota musí sedět s příslušným řádkem v `SHA256SUMS-win.txt` (Windows) / `SHA256SUMS-mac.txt` (macOS) / `SHA256SUMS-linux.txt` (Linux).

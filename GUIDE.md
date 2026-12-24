@@ -1,4 +1,4 @@
-# Vosio Type - user guide and settings
+# Airsay - user guide and settings
 
 [Back to downloads](README.md#english) | [Český návod](NAVOD.md)
 
@@ -15,7 +15,7 @@
 |---------|--------------|
 | Live cloud transcription | Soniox |
 | AI cleanup of finished text | OpenAI **or** Mistral, matching your selected provider |
-| Local Whisper transcription on Windows | None; download the runtime and model in the app first |
+| Local Whisper transcription on Windows and Linux | None; download the runtime and model in the app first |
 
 Create keys in your own provider accounts. Available credit, plans and API limits determine usage; any API charges are paid directly to the provider. Enter each key under **Settings → API Keys** and use its **Save** button. Do not share keys in emails or screenshots. Normal setup does not require editing files or environment variables.
 
@@ -24,7 +24,7 @@ Create keys in your own provider accounts. Available credit, plans and API limit
 1. Sign up or sign in at [Soniox Console](https://console.soniox.com).
 2. If you need EU processing, complete the next section first.
 3. Create a project and its API key. Check available credit and billing in your account.
-4. Paste the key into **Soniox API key** in Vosio Type and click **Save Soniox key**.
+4. Paste the key into **Soniox API key** in Airsay and click **Save Soniox key**.
 5. Set **Soniox region** to match the project that owns the key. Select **EU** for an EU project.
 6. Try a short realtime transcription.
 
@@ -39,7 +39,7 @@ Subject: Enable EU data residency for my account
 
 Hello Soniox support,
 I would like to enable EU data residency for my account: [account email].
-I use Vosio Type for real-time speech transcription and need audio and
+I use Airsay for real-time speech transcription and need audio and
 transcripts to be processed and stored in the EU.
 Please enable access to EU projects and let me know when I can create
 an EU project and its API key.
@@ -48,7 +48,7 @@ Thank you.
 
 2. Wait for support to confirm activation.
 3. Create a **new project in the EU region** in Soniox Console, then create its API key.
-4. Save that key in Vosio Type and select **Soniox region → EU**. Do not reuse a key from another region.
+4. Save that key in Airsay and select **Soniox region → EU**. Do not reuse a key from another region.
 5. Test a short transcription to check the key/region combination. Verify the project region in the console; successful transcription alone does not prove EU configuration.
 
 The standard global Soniox endpoint processes data in the **United States**. The app selects EU endpoints when you choose EU. Soniox states that a regional project's audio and transcripts remain in that region; account information, usage statistics and billing data may be processed elsewhere. See [Soniox data residency](https://soniox.com/docs/data-residency).
@@ -60,7 +60,7 @@ The standard global Soniox endpoint processes data in the **United States**. The
 1. Sign in at [OpenAI Platform – API keys](https://platform.openai.com/api-keys).
 2. Select your project and create a new secret API key. Copy it when created and store it securely.
 3. Check API billing, available credit and account limits.
-4. Paste it into **OpenAI API key** in Vosio Type and click **Save OpenAI key**.
+4. Paste it into **OpenAI API key** in Airsay and click **Save OpenAI key**.
 5. Choose **OpenAI**, an available model and **AI transcription** mode for AI cleanup.
 
 See the [official OpenAI API quickstart](https://developers.openai.com/api/docs/quickstart).
@@ -70,7 +70,7 @@ See the [official OpenAI API quickstart](https://developers.openai.com/api/docs/
 1. Sign in at [Mistral Studio](https://console.mistral.ai).
 2. Open **API Keys → Create new key**, name the key and set its expiration.
 3. Copy it immediately; the full key is only shown once. Check your account plan and limits.
-4. Paste it into **Mistral API key** in Vosio Type and click **Save Mistral key**.
+4. Paste it into **Mistral API key** in Airsay and click **Save Mistral key**.
 5. Choose **Mistral**, an available model and **AI transcription** mode for AI cleanup.
 
 See the [official Mistral guide](https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key).
@@ -80,9 +80,15 @@ See the [official Mistral guide](https://docs.mistral.ai/getting-started/quickst
 1. Allow microphone access and choose a mode: **realtime** displays text as you speak; **AI transcription** cleans up text after recording stops.
 2. Start recording with the button or configured hotkey, dictate a short message, then press the hotkey again to stop.
 3. Wait for processing to finish. With copying enabled, the result is placed on the clipboard.
-4. Paste into your target app using **Ctrl+V** on Windows or **Cmd+V** on Mac. Automatic paste can be enabled in Settings.
+4. Paste into your target app using **Ctrl+V** on Windows and Linux or **Cmd+V** on Mac. Automatic paste can be enabled in Settings.
 
 To dictate into another program, place the cursor in its text field before using the global hotkey. Review the result before sending or saving it, especially names, numbers and AI edits.
+
+## Linux
+
+- **Keys:** the app saves them only when GNOME Keyring or KWallet is running. Without one of them the keys would not be protected, so the app refuses to save them.
+- **Shortcuts on Wayland:** GNOME and KDE ask for your consent when you set them. If the app's shortcuts do not work, add a system shortcut with the command `airsay --toggle-recording`.
+- **Pasting text:** works on X11 without extra packages. On Wayland, KDE needs the `wtype` package and GNOME needs `ydotool` 1.0 or later with the `ydotoold` service running. Typing directly under the cursor does not work on GNOME Wayland. Without them the text stays in the clipboard and you paste it yourself.
 
 ## History And Three Hotkeys (Since Version 0.3.2)
 
@@ -114,7 +120,7 @@ Settings has **Basics**, **Transcription** and **Output** tabs. Use the correspo
 | Dictionary | Save custom names and specialist terms. Soniox receives them as context for subsequent recordings. |
 | Statistics | Show usage totals and estimated time savings/cost. Check the provider for actual billing. |
 
-### Local Whisper On Windows
+### Local Whisper On Windows And Linux
 
 Select local Whisper in Settings, manually download the **runtime** and **model**, and wait until both are ready. Downloads require internet; local transcription itself needs no API key. Models include `medium-q5_0` (about 539 MB), `large-v3-q5_0` (about 1.08 GB) and `large-v3` (about 3.1 GB). Larger models need more memory and may be slower.
 
@@ -122,13 +128,17 @@ The idle shutdown setting controls how long Whisper stays in memory between reco
 
 **The current Mac beta has no configured local Whisper runtime.** Use Soniox on Mac. Local Whisper followed by AI cleanup with a saved OpenAI/Mistral key is not fully offline: the finished text is sent to that provider.
 
+## Moving From Vosio Type
+
+Airsay is the new name of Vosio Type. Your settings, API keys, history and downloaded models stay in place because the app still uses the same `local-sonix` folder in your user profile.
+
+- **Windows installer:** quit the old app from the notification area and run the new installer. It replaces the old version. If you pinned the app to the taskbar, pin it again.
+- **Windows Portable or ZIP:** quit the old version, start the new one and delete the old file.
+- **Mac:** quit the old app, drag Airsay to Applications and delete the old app. If macOS asks for access to `local-sonix Safe Storage` in the keychain, allow it so the app can read your saved API keys. If pasting stops working, allow Airsay in **Accessibility** again.
+
 ## Moving From Local Sonix
 
-Vosio Type is the new name of Local Sonix. Your settings, API keys, history and downloaded models stay in place because the app still uses the same `local-sonix` folder in your user profile.
-
-- **Windows installer:** quit Local Sonix from the notification area and run the new installer. It replaces the old version. If you pinned the app to the taskbar, pin it again.
-- **Windows Portable or ZIP:** quit the old version, start the new one and delete the old file.
-- **Mac:** quit Local Sonix, drag Vosio Type to Applications and delete the old Local Sonix app. If macOS asks for access to `local-sonix Safe Storage` in the keychain, allow it so the app can read your saved API keys. If pasting stops working, allow Vosio Type in **Accessibility** again.
+That was the name up to version 0.3.6. The steps are the same as when [moving from Vosio Type](#moving-from-vosio-type).
 
 ## Troubleshooting
 
@@ -137,27 +147,29 @@ Vosio Type is the new name of Local Sonix. Your settings, API keys, history and 
 - **EU key fails:** confirm support enabled regional access and that the key belongs to an EU project. If EU processing is required, do not switch to the global region as a workaround.
 - **AI cleanup fails:** check the selected provider's key, model availability and API limits. A Soniox key does not replace an OpenAI/Mistral key.
 - **Hotkey does nothing:** choose another combination not reserved by the system or another app.
-- **Mac cannot paste:** allow Vosio Type in system **Privacy & Security → Accessibility**. Also check **Microphone** permission for recording. Manual clipboard paste remains available.
-- **Whisper is not ready:** on Windows, check both runtime and selected-model downloads. Loading a large model for the first time can take longer; see diagnostics in Settings.
+- **Mac cannot paste:** allow Airsay in system **Privacy & Security → Accessibility**. Also check **Microphone** permission for recording. Manual clipboard paste remains available.
+- **Whisper is not ready:** on Windows and Linux, check both runtime and selected-model downloads. Loading a large model for the first time can take longer; see diagnostics in Settings.
 
 ## Security And Privacy
 
-- API keys are stored encrypted in your user profile (Windows DPAPI / macOS Keychain).
+- API keys are stored encrypted in your user profile (Windows DPAPI / macOS Keychain / GNOME Keyring or KWallet on Linux).
 - Recording needs microphone access; automatic typing and pasting on Mac also require Accessibility permission. The app does not need camera, location, or screen capture access.
 - Text history is saved locally by default and is not encrypted. Saving can be disabled; individual entries or all history can be deleted. History stores no audio.
 
 ## Verify The Download (SHA256)
 
-Each release includes a `SHA256SUMS-win.txt` (Windows) / `SHA256SUMS-mac.txt` (macOS) file.
+Each release includes a `SHA256SUMS-win.txt` (Windows) / `SHA256SUMS-mac.txt` (macOS) / `SHA256SUMS-linux.txt` (Linux) file.
 
 ```powershell
 # Windows (PowerShell)
-Get-FileHash ".\Vosio_Type-Portable-0.4.1-x64.exe" -Algorithm SHA256
+Get-FileHash ".\Airsay-Portable-0.5.0-x64.exe" -Algorithm SHA256
 ```
 
 ```bash
-# macOS / Linux
-shasum -a 256 "Vosio_Type-0.4.1-arm64.dmg"
+# macOS
+shasum -a 256 "Airsay-0.5.0-arm64.dmg"
+# Linux
+sha256sum "Airsay-0.5.0-linux-amd64.deb"
 ```
 
-The result must match the corresponding line in `SHA256SUMS-win.txt` (Windows) / `SHA256SUMS-mac.txt` (macOS).
+The result must match the corresponding line in `SHA256SUMS-win.txt` (Windows) / `SHA256SUMS-mac.txt` (macOS) / `SHA256SUMS-linux.txt` (Linux).
